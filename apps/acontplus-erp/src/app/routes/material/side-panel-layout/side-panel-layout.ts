@@ -8,10 +8,16 @@ import { MatInputModule } from '@angular/material/input';
 import {
   AcpSidePanelItemTemplate,
   AcpSidePanelLayout,
+  AcpVanillaDateRangePicker,
   type AcpSidePanelItem,
 } from '@acontplus/ng-components';
 
 type ReportType = 'stock' | 'kardex' | 'lots' | 'valuation' | 'expiration';
+interface DateRange {
+  from: string;
+  to: string;
+}
+
 type Folder = 'inbox' | 'sent' | 'drafts' | 'spam' | 'trash';
 
 @Component({
@@ -25,6 +31,7 @@ type Folder = 'inbox' | 'sent' | 'drafts' | 'spam' | 'trash';
     MatInputModule,
     AcpSidePanelLayout,
     AcpSidePanelItemTemplate,
+    AcpVanillaDateRangePicker,
   ],
   templateUrl: './side-panel-layout.html',
   styleUrl: './side-panel-layout.scss',
@@ -41,6 +48,10 @@ export class SidePanelLayoutPage {
   readonly report = signal<ReportType | null>('stock');
   readonly toggleReport = signal<ReportType | null>('kardex');
   readonly panelOpened = signal(true);
+
+  readonly filterReport = signal<ReportType | null>('kardex');
+  readonly dateRange = signal<DateRange | null>(null);
+  readonly dateTimeRange = signal<DateRange | null>(null);
 
   readonly folders: AcpSidePanelItem<Folder>[] = [
     { id: 'inbox', label: 'Recibidos', icon: 'inbox', description: '12 sin leer', badge: 12 },

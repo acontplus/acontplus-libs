@@ -31,6 +31,40 @@
   </section>
 
   <section>
+    <h3>Filtros con rango de fechas</h3>
+    <p class="description">
+      <code>acp-vanilla-date-range-picker</code> dentro del contenido: el calendario se inserta en
+      el contenido de <code>acp-layout</code>, no en el del panel, así que no se recorta y se
+      desplaza con la página.
+    </p>
+    <mat-card>
+      <acp-side-panel-layout
+        title="Reportes de inventario"
+        [items]="reports"
+        [(selected)]="filterReport"
+      >
+        <button acpSidePanelActions matButton="filled" type="button">
+          <mat-icon>picture_as_pdf</mat-icon>
+          Ver PDF
+        </button>
+        <div class="side-panel-page__filters">
+          <acp-vanilla-date-range-picker label="Fecha" (dateRangeChange)="dateRange.set($event)" />
+          <acp-vanilla-date-range-picker
+            label="Fecha y hora"
+            [options]="{ timePicker: true, format: 'YYYY-MM-DD HH:mm:ss' }"
+            (dateRangeChange)="dateTimeRange.set($event)"
+          />
+        </div>
+        <p>
+          {{ label(reports, filterReport()) }}:
+          {{ dateRange() ? dateRange()!.from + ' → ' + dateRange()!.to : 'sin fecha' }} ·
+          {{ dateTimeRange() ? dateTimeRange()!.from + ' → ' + dateTimeRange()!.to : 'sin hora' }}
+        </p>
+      </acp-side-panel-layout>
+    </mat-card>
+  </section>
+
+  <section>
     <h3>Mostrar y ocultar el panel</h3>
     <p class="description">
       Con <code>toggleable</code> aparece el botón de menú en la barra y oculta o muestra el panel

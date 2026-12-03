@@ -1215,7 +1215,12 @@ let DateRangePicker: any;
         drops = this.drops;
 
       var parentRightEdge = window.innerWidth;
+      // Width the container can use: left/right are relative to the parent, so compare with its
+      // width, not the window's. Otherwise, next to the parent's right edge the container keeps a
+      // left offset, shrinks to the remaining space and its calendars wrap as on mobile.
+      var parentWidth = window.innerWidth;
       if (!(this.parentEl.tagName === 'BODY')) {
+        parentWidth = this.parentEl.clientWidth;
         let parentElOffset = jq.offset(this.parentEl);
         parentOffset = {
           top: parentElOffset.top - this.parentEl.scrollTop,
@@ -1269,7 +1274,7 @@ let DateRangePicker: any;
 
       if (this.opens == 'left') {
         var containerRight = parentRightEdge - elementOffset.left - this.element.offsetWidth;
-        if (containerWidth + containerRight > window.innerWidth) {
+        if (containerWidth + containerRight > parentWidth) {
           this.container.style.top = containerTop + 'px';
           this.container.style.right = 'auto';
           this.container.style.left = '9px';
@@ -1288,7 +1293,7 @@ let DateRangePicker: any;
           this.container.style.top = containerTop + 'px';
           this.container.style.right = 'auto';
           this.container.style.left = '9px';
-        } else if (containerLeft + containerWidth > window.innerWidth) {
+        } else if (containerLeft + containerWidth > parentWidth) {
           this.container.style.top = containerTop + 'px';
           this.container.style.left = 'auto';
           this.container.style.right = '0';
@@ -1299,7 +1304,7 @@ let DateRangePicker: any;
         }
       } else {
         var containerLeft = elementOffset.left - parentOffset.left;
-        if (containerLeft + containerWidth > window.innerWidth) {
+        if (containerLeft + containerWidth > parentWidth) {
           this.container.style.top = containerTop + 'px';
           this.container.style.left = 'auto';
           this.container.style.right = '0';

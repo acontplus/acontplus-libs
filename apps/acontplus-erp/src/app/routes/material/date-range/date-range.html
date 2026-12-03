@@ -1,0 +1,78 @@
+<div class="date-range-page">
+  <h1>Rango de fechas (vanilla)</h1>
+
+  <section>
+    <h3>Básico</h3>
+    <div class="grid">
+      <acp-vanilla-date-range-picker label="Rango" (dateRangeChange)="basic.set($event)" />
+      <acp-vanilla-date-range-picker
+        label="Con valores iniciales"
+        from="2026-01-01"
+        to="2026-01-31"
+        (dateRangeChange)="basic.set($event)"
+      />
+    </div>
+    <p class="result">{{ basic() ? basic()!.from + ' → ' + basic()!.to : 'Sin selección' }}</p>
+  </section>
+
+  <section>
+    <h3>Con hora</h3>
+    <div class="grid">
+      <acp-vanilla-date-range-picker
+        label="Fecha y hora"
+        [options]="{ timePicker: true, format: 'YYYY-MM-DD HH:mm:ss' }"
+        (dateRangeChange)="withTime.set($event)"
+      />
+    </div>
+    <p class="result">
+      {{ withTime() ? withTime()!.from + ' → ' + withTime()!.to : 'Sin selección' }}
+    </p>
+  </section>
+
+  <section>
+    <h3>Con checkbox (filtro opcional)</h3>
+    <div class="grid">
+      <acp-vanilla-date-range-picker
+        label="Filtrar por fecha"
+        [showMatPrefix]="true"
+        [(checkbox)]="filterEnabled"
+        (dateRangeChange)="filter.set($event)"
+      />
+      <acp-vanilla-date-range-picker
+        label="Checkbox al final"
+        [showMatSuffix]="true"
+        [(checkbox)]="filterEnabled"
+        (dateRangeChange)="filter.set($event)"
+      />
+    </div>
+    <p class="result">
+      Filtro {{ filterEnabled() ? 'activo' : 'inactivo' }}:
+      {{ filter() ? filter()!.from + ' → ' + filter()!.to : 'Sin selección' }}
+    </p>
+  </section>
+
+  <section>
+    <h3>Alineación horizontal</h3>
+    <div class="grid">
+      <acp-vanilla-date-range-picker label="opens: right" opens="right" />
+      <acp-vanilla-date-range-picker label="opens: center" opens="center" />
+      <acp-vanilla-date-range-picker label="opens: left" opens="left" />
+    </div>
+  </section>
+
+  <section class="bottom">
+    <h3>Al final de la página</h3>
+    <p class="hint">
+      Por defecto (<code>drops="auto"</code>) se abre abajo si cabe en lo visible, arriba si solo
+      cabe arriba, y abajo con scroll de la página si no cabe en ninguno.
+    </p>
+    <div class="grid">
+      <acp-vanilla-date-range-picker label="drops: auto" (dateRangeChange)="bottom.set($event)" />
+      <acp-vanilla-date-range-picker label="drops: down" drops="down" />
+      <acp-vanilla-date-range-picker label="drops: up" drops="up" />
+    </div>
+    <p class="result">
+      {{ bottom() ? bottom()!.from + ' → ' + bottom()!.to : 'Sin selección' }}
+    </p>
+  </section>
+</div>

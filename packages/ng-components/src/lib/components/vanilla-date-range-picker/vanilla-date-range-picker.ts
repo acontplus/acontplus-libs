@@ -34,6 +34,10 @@ export class AcpVanillaDateRangePicker implements AfterViewInit, OnDestroy {
   from = input<string | null>(null);
   to = input<string | null>(null);
   inputGroupDateChecked = input(false);
+  /** Vertical direction: `auto` (default) opens below unless the picker does not fit there. */
+  drops = input<'down' | 'up' | 'auto'>('auto');
+  /** Horizontal alignment relative to the input. */
+  opens = input<'left' | 'right' | 'center'>('center');
   options = input<{ timePicker: boolean; format: string }>({
     timePicker: false,
     format: 'YYYY-MM-DD',
@@ -53,7 +57,7 @@ export class AcpVanillaDateRangePicker implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    // The picker lives in <body>, outside this component: remove it with the component.
+    // The picker lives outside this component (body or drawer content): remove it with it.
     this.selfDateRef?.remove();
     this.selfDateRef = undefined;
   }
@@ -114,10 +118,14 @@ export class AcpVanillaDateRangePicker implements AfterViewInit, OnDestroy {
     };
 
     const valorInput = document.getElementById(`${this.uniqueId}`) as any;
+    // Inside acp-layout the page scrolls in the drawer content, not in <body>: attach the picker
+    // there so it scrolls with the page and does not add a second scrollbar to <body>.
+    const parentEl = valorInput?.closest('.mat-drawer-content') ?? document.body;
 
     this.selfDateRef = new DateRangePicker(
       valorInput,
       {
+        parentEl,
         startDate: this.from() ?? undefined,
         endDate: this.to() ?? undefined,
         showDropdowns: true,
@@ -127,8 +135,8 @@ export class AcpVanillaDateRangePicker implements AfterViewInit, OnDestroy {
         timePicker24Hour: true,
         timePickerSeconds: true,
         alwaysShowCalendars: true,
-        opens: 'center',
-        drops: 'auto',
+        opens: this.opens(),
+        drops: this.drops(),
         ranges: rangos,
         locale: {
           applyLabel: 'Aplicar',

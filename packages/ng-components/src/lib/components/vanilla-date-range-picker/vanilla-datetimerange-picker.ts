@@ -1227,20 +1227,20 @@ let DateRangePicker: any;
       /* Note: jquery this.container.outerHeight() returns non 0 even if not showing, but Vanilla-JS this.container.offsetHeight() returns 0 */
       let elementOffset = jq.offset(this.element);
       switch (drops) {
-        case 'auto':
+        case 'auto': {
           containerTop = elementOffset.top + this.element.offsetHeight - parentOffset.top;
           // Measured against the visible area (window, or the scrolling parent's box), not the
           // parent's scrollHeight: open up only when it does not fit below but does fit above;
           // if it fits in neither, stay below and let the page scroll.
-          let elementRect = this.element.getBoundingClientRect();
+          const elementRect = this.element.getBoundingClientRect();
           let visibleTop = 0;
           let visibleBottom = window.innerHeight;
           if (this.parentEl.tagName !== 'BODY') {
-            let parentRect = this.parentEl.getBoundingClientRect();
+            const parentRect = this.parentEl.getBoundingClientRect();
             visibleTop = Math.max(visibleTop, parentRect.top);
             visibleBottom = Math.min(visibleBottom, parentRect.bottom);
           }
-          let containerHeight = this.container.offsetHeight + 7;
+          const containerHeight = this.container.offsetHeight + 7;
           if (
             elementRect.bottom + containerHeight > visibleBottom &&
             elementRect.top - containerHeight >= visibleTop
@@ -1249,6 +1249,7 @@ let DateRangePicker: any;
             drops = 'up';
           }
           break;
+        }
         case 'up':
           containerTop = elementOffset.top - this.container.offsetHeight - parentOffset.top;
           break;

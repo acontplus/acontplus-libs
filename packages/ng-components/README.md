@@ -1423,7 +1423,14 @@ export class MiComponente {
 ```
 
 - Inputs: `from`, `to` (strings), `options` (`{ timePicker: boolean, format: string }`),
-  `label`, `showMatPrefix`, `showMatSuffix`, `checkbox`, `requiredDate`.
+  `label`, `showMatPrefix`, `showMatSuffix`, `checkbox`, `requiredDate`,
+  `drops` (`'auto'` por defecto, `'down'`, `'up'`) y `opens` (`'center'` por defecto, `'left'`, `'right'`).
+- Posición: con `drops="auto"` (por defecto) el panel se abre bajo el input si cabe en el área
+  visible; si no cabe abajo pero sí arriba, se abre arriba; si no cabe en ninguno, se abre abajo y se
+  baja la página para verlo. `down` y `up` fijan la dirección.
+- Dentro de `acp-layout` el panel se inserta en el contenido del sidenav (`.mat-drawer-content`),
+  que es el que hace scroll: se desplaza con la página y no agrega una segunda barra de scroll al
+  `body`. Fuera de un sidenav se inserta en el `body`.
 - Outputs: `dateRangeChange` emite `{ from: string, to: string }`,
   `checkboxToggled`, `valueChangeRequiredDate`.
 - Los rangos predefinidos incluyen: Hoy, Ayer, Últimos 5/10/15/30 días, Esta semana, Este mes, El mes pasado.

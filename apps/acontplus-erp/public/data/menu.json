@@ -38,6 +38,11 @@
               "type": "link"
             },
             {
+              "route": "date-range",
+              "name": "Rango de Fechas",
+              "type": "link"
+            },
+            {
               "route": "form-field",
               "name": "Campo de Formulario",
               "type": "link"

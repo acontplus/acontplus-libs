@@ -24,7 +24,7 @@
   z-index: 999999;
   display: none;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1em;
 }
 
@@ -165,8 +165,8 @@
   vertical-align: middle;
   min-width: 32px;
   width: 32px;
-  height: 32px;
-  line-height: 32px;
+  height: 24px;
+  line-height: 24px;
   font-size: 12px;
   border-radius: var(--mat-sys-corner-full, 9999px);
   border: 1px solid transparent;
@@ -188,7 +188,8 @@
 
 .acp-daterangepicker td.available:hover,
 .acp-daterangepicker th.available:hover {
-  background-color: var(--mat-sys-surface-container-high, #eee);
+  // Hover state layer: the panel background is surface-container-high, so that token is invisible.
+  background-color: color-mix(in srgb, var(--mat-sys-on-surface, #000) 8%, transparent);
   border-color: transparent;
   color: inherit;
 }
@@ -398,7 +399,8 @@
 }
 
 .acp-daterangepicker .acp-ranges li:hover {
-  background-color: var(--mat-sys-surface-container-high, #eee);
+  // Hover state layer: the panel background is surface-container-high, so that token is invisible.
+  background-color: color-mix(in srgb, var(--mat-sys-on-surface, #000) 8%, transparent);
 }
 
 .acp-daterangepicker .acp-ranges li.active {

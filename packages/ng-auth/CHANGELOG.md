@@ -1,3 +1,9 @@
+## 3.0.15 (2026-12-03)
+
+### 🧱 Updated Dependencies
+
+- Updated ng-infrastructure to 4.0.7
+
 ## 3.0.14 (2026-11-27)
 
 ### 🧱 Updated Dependencies

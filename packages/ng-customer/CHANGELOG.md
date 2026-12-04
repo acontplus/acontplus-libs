@@ -1,3 +1,9 @@
+## 3.0.16 (2026-12-04)
+
+### 🧱 Updated Dependencies
+
+- Updated ng-components to 10.2.1
+
 ## 3.0.15 (2026-12-03)
 
 ### 🧱 Updated Dependencies

@@ -118,9 +118,10 @@ export class AcpVanillaDateRangePicker implements AfterViewInit, OnDestroy {
     };
 
     const valorInput = document.getElementById(`${this.uniqueId}`) as any;
-    // Inside acp-layout the page scrolls in the drawer content, not in <body>: attach the picker
-    // there so it scrolls with the page and does not add a second scrollbar to <body>.
-    const parentEl = valorInput?.closest('.mat-drawer-content') ?? document.body;
+    // Inside acp-layout the page scrolls in its content, not in <body>: attach the picker there so
+    // it scrolls with the page and does not add a second scrollbar to <body>. Not the nearest
+    // .mat-drawer-content: nested sidenavs (acp-side-panel-layout) would clip it.
+    const parentEl = valorInput?.closest('.acp-layout__content') ?? document.body;
 
     this.selfDateRef = new DateRangePicker(
       valorInput,

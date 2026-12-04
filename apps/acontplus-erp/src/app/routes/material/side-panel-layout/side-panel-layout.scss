@@ -68,3 +68,17 @@ section {
     background-color: var(--mat-sys-primary);
   }
 }
+
+.side-panel-page__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  acp-vanilla-date-range-picker {
+    flex: 1 1 16rem;
+  }
+
+  .mat-mdc-form-field {
+    width: 100%;
+  }
+}

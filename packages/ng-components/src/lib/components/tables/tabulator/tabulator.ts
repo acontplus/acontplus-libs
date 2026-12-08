@@ -327,10 +327,18 @@ export class AcpTabulator<T extends object = Record<string, unknown>> {
 
   #applyColumns(columns: ColumnDefinition[]): void {
     if (!this.#table || !this.#built || columns === this.#appliedColumns) return;
+    const previous = this.#appliedColumns;
     this.#appliedColumns = columns;
     const table = this.#table;
     const sized = columns.map(column => {
-      const width = column.field ? this.#resized.get(column.field) : undefined;
+      const field = column.field;
+      if (!field) return column;
+      // A width the caller changed wins over the dragged one, which is dropped
+      if (column.width !== previous?.find(prior => prior.field === field)?.width) {
+        this.#resized.delete(field);
+        return column;
+      }
+      const width = this.#resized.get(field);
       return width === undefined ? column : { ...column, width };
     });
     this.#outside(() => table.setColumns(sized));

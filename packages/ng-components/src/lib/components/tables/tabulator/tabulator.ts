@@ -124,6 +124,8 @@ export class AcpTabulator<T extends object = Record<string, unknown>> {
   #shown: readonly T[] = [];
   #appliedColumns: ColumnDefinition[] | null = null;
   #appliedGroupBy: string | ((row: T) => unknown) | null = null;
+  /** Widths the user dragged, by field: kept across redraws and `setColumns` */
+  readonly #resized = new Map<string, number>();
   #pending: Promise<unknown> = Promise.resolve();
 
   readonly #columns = computed<ColumnDefinition[]>(() => {
@@ -252,6 +254,14 @@ export class AcpTabulator<T extends object = Record<string, unknown>> {
       // Built and loaded: the data APIs (getData, getRows...) answer from here on
       this.#inside(() => this.ready.emit(table));
     });
+    // fitColumns sizes from `definition.width` on every redraw (table resize, scrollbar showing
+    // up), so a dragged width snaps back unless it becomes the definition's width
+    table.on('columnResized', column => {
+      const width = column.getWidth();
+      column.getDefinition().width = width;
+      const field = column.getField();
+      if (field) this.#resized.set(field, width);
+    });
     table.on('cellEditing', cell => this.#editing.set(cell));
     table.on('cellEditCancelled', () => this.#editing.set(null));
     table.on('cellEdited', cell => {
@@ -317,9 +327,21 @@ export class AcpTabulator<T extends object = Record<string, unknown>> {
 
   #applyColumns(columns: ColumnDefinition[]): void {
     if (!this.#table || !this.#built || columns === this.#appliedColumns) return;
+    const previous = this.#appliedColumns;
     this.#appliedColumns = columns;
     const table = this.#table;
-    this.#outside(() => table.setColumns(columns));
+    const sized = columns.map(column => {
+      const field = column.field;
+      if (!field) return column;
+      // A width the caller changed wins over the dragged one, which is dropped
+      if (column.width !== previous?.find(prior => prior.field === field)?.width) {
+        this.#resized.delete(field);
+        return column;
+      }
+      const width = this.#resized.get(field);
+      return width === undefined ? column : { ...column, width };
+    });
+    this.#outside(() => table.setColumns(sized));
   }
 
   #applyGroupBy(groupBy: string | ((row: T) => unknown) | null): void {

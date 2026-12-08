@@ -1,3 +1,17 @@
+## 10.2.2 (2026-12-08)
+
+### 🩹 Fixes
+
+- `acp-tabulator`: a column width dragged by the user is kept across table redraws (container resize, ([#164](https://github.com/acontplus/acontplus-libs/pull/164))
+  scrollbar appearing) and when the columns are applied again. A new `width` supplied by the host for
+  that column replaces the dragged one.
+
+### ❤️ Thank You
+
+- Claude Opus 5.5
+- Emilio Senguana @senguanasoft
+- emiliosw-dev
+
 ## 10.2.1 (2026-12-04)
 
 ### 🩹 Fixes
